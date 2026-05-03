@@ -1,42 +1,131 @@
-# Team Task Manager
+# 🚀 Team Task Manager
 
-Team Task Manager is a full-stack MERN project management app for small teams. It supports JWT authentication, project-scoped roles, team membership, task assignment, task filtering, status updates, overdue tracking, and dashboard summaries.
+> A modern full-stack MERN project management platform built for small teams to collaborate efficiently, manage projects, assign tasks, and track progress in real time.
 
-The interface uses a Google Material Design 3 inspired system with tonal surfaces, rounded controls, stateful navigation, accessible focus rings, and responsive dashboard layouts.
+<p align="center">
+  <a href="https://team-task-manager-production-2e97.up.railway.app/" target="_blank">
+    <img src="https://img.shields.io/badge/Live-Demo-4CAF50?style=for-the-badge&logo=vercel&logoColor=white" />
+  </a>
+  <a href="https://github.com/Aaditya-Kumar-Gupta/Team-Task-Manager" target="_blank">
+    <img src="https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github" />
+  </a>
+</p>
 
-## Submission Links
+---
 
-- Live URL: add your Railway URL here after deployment
-- GitHub repo: add your repository URL here after pushing the project
+# ✨ Overview
 
-## Stack
+**Team Task Manager** is a full-stack MERN project management application designed for small teams.  
+It includes secure JWT authentication, project-scoped permissions, task assignment workflows, filtering systems, overdue tracking, and insightful dashboard summaries.
 
-- React + Vite frontend
-- Node.js + Express REST API
-- MongoDB + Mongoose
-- JWT auth with hashed passwords
-- Railway deployment config
+The UI is inspired by **Google Material Design 3**, featuring:
 
-## Features
+- 🎨 Tonal surfaces
+- 🔵 Rounded controls
+- 🧭 Stateful navigation
+- ♿ Accessible focus rings
+- 📱 Responsive dashboard layouts
 
-- Sign up and log in with JWT authentication.
-- Create projects with descriptions.
-- Add team members by email and assign project roles.
-- Create tasks with assignee, priority, status, due date, and description.
-- Filter tasks by status, assignee, priority, and overdue state.
-- Let admins manage members and all tasks.
-- Let members update their assigned task status.
-- View dashboard metrics, assigned tasks, overdue tasks, and project progress.
+---
 
-## Local Setup
+# 🔗 Submission Links
 
-Install dependencies:
+| Resource | Link |
+|---|---|
+| 🌐 Live Application | https://team-task-manager-production-2e97.up.railway.app/ |
+| 📦 GitHub Repository | https://github.com/Aaditya-Kumar-Gupta/Team-Task-Manager.git |
+
+---
+
+# 🛠️ Tech Stack
+
+## Frontend
+- ⚛️ React + Vite
+
+## Backend
+- 🟢 Node.js
+- 🚂 Express REST API
+
+## Database
+- 🍃 MongoDB + Mongoose
+
+## Authentication
+- 🔐 JWT Authentication
+- 🔑 Hashed Passwords
+
+## Deployment
+- 🚄 Railway
+
+---
+
+# ✨ Features
+
+## 🔐 Authentication
+- Sign up and log in securely using JWT authentication.
+
+## 📁 Project Management
+- Create projects with detailed descriptions.
+- Project roles are scoped per project.
+- Project owners are always admins.
+
+## 👥 Team Collaboration
+- Add team members using email.
+- Assign project-specific roles.
+
+## ✅ Task Management
+- Create tasks with:
+  - Assignee
+  - Priority
+  - Status
+  - Due Date
+  - Description
+- Tasks can only be assigned to members of their respective project.
+
+## 🔍 Advanced Task Filtering
+Filter tasks by:
+- Status
+- Assignee
+- Priority
+- Overdue State
+
+## 🛡️ Role-Based Access
+### Admins Can:
+- Manage project settings
+- Manage members
+- Manage all project tasks
+
+### Members Can:
+- View project data
+- Create tasks
+- Update status of tasks assigned to them
+
+## 📊 Dashboard & Tracking
+- Dashboard metrics
+- Assigned task summaries
+- Overdue task tracking
+- Project progress insights
+
+---
+
+# ⚙️ Local Setup
+
+## 1️⃣ Install Dependencies
 
 ```bash
 npm run install:all
 ```
 
-Create `server/.env`:
+---
+
+## 2️⃣ Create Environment Variables
+
+Create a file:
+
+```bash
+server/.env
+```
+
+Add the following:
 
 ```env
 MONGO_URI=mongodb://127.0.0.1:27017/team-task-manager
@@ -45,88 +134,73 @@ PORT=5000
 CLIENT_URL=http://localhost:5173
 ```
 
-Run the app locally:
+---
+
+## 3️⃣ Run the Application
 
 ```bash
 npm run dev
 ```
 
-The API runs on `http://localhost:5000` and the client runs on `http://localhost:5173`.
+---
 
-For quick local demos, the API can start with an in-memory MongoDB instance when `MONGO_URI` is omitted outside production.
+# 🌐 Local Development URLs
 
-## Railway Deployment
+| Service | URL |
+|---|---|
+| Frontend | http://localhost:5173 |
+| Backend API | http://localhost:5000 |
 
-This repository includes `railway.toml` for a single Railway service. Railway builds the React client, starts the Express server, and the server serves the built frontend in production.
+---
 
-Required Railway environment variables:
+# 🧪 Development Notes
 
-```env
-MONGO_URI=<your MongoDB connection string>
-JWT_SECRET=<a long random secret>
-NODE_ENV=production
-```
+For quick local demos, the API can automatically start with an **in-memory MongoDB instance** when:
 
-Optional environment variable when using a separate frontend domain:
+- `MONGO_URI` is omitted
+- Environment is not production
 
-```env
-CLIENT_URL=https://your-client-domain.example
-```
+---
 
-Deploy steps:
-
-1. Push the project to GitHub.
-2. Create a new Railway project from the GitHub repository.
-3. Add a MongoDB database or provide a MongoDB Atlas connection string as `MONGO_URI`.
-4. Add `JWT_SECRET` and `NODE_ENV=production`.
-5. Deploy and copy the Railway public domain into the Live URL field above.
-
-Health check endpoint:
-
-```txt
-/api/health
-```
-
-## Core Rules
+# 📜 Core Rules
 
 - Project roles are scoped per project.
 - Project owners are always admins.
-- Tasks can only be assigned to members of their project.
-- Members can view project data, create tasks, and update status on tasks assigned to them.
-- Admins can manage project settings, members, and all project tasks.
+- Tasks can only be assigned to project members.
+- Members can:
+  - View project data
+  - Create tasks
+  - Update status on assigned tasks
+- Admins can:
+  - Manage project settings
+  - Manage members
+  - Manage all project tasks
 
-## Demo Video Script
+---
 
-Use this 2 to 5 minute script for your project walkthrough.
+# 🚀 Deployment
 
-**Opening, 15 seconds**
+The project is configured for deployment using **Railway**.
 
-Hi, this is Team Task Manager, a full-stack MERN app for coordinating projects, team members, and task progress in one shared workspace. The app is deployed on Railway and uses a Material Design 3 inspired interface for a clean, responsive dashboard experience.
+---
 
-**Authentication, 25 seconds**
+# 🤝 Contributing
 
-I will start by creating an account or logging in. Authentication is handled with JWT tokens, and passwords are hashed on the backend. After login, the user lands on the protected dashboard, so project data is only available to authenticated users.
+Contributions, improvements, and suggestions are welcome.
 
-**Dashboard, 40 seconds**
+1. Fork the repository
+2. Create a feature branch
+3. Commit your changes
+4. Open a pull request
 
-This dashboard summarizes the workspace. At the top, I can see total projects, assigned tasks, overdue work, and completed tasks. Below that, the app shows my assigned tasks and project progress, including completion percentages. There is also a dedicated overdue section so a team member can quickly see what needs attention.
+---
 
-**Projects, 45 seconds**
+# 📄 License
 
-Now I will open the Projects page. Here I can create a new project with a name and description. Once created, it appears in the project list. Opening a project takes me into the project workspace, where tasks and members are managed together.
+This project is licensed under the MIT License.
 
-**Team Management, 45 seconds**
+---
 
-Inside a project, admins can add members by email and choose whether they should be a member or an admin. Project roles are scoped to each project, and the project owner remains an admin. Admins can update member roles or remove members when needed.
-
-**Task Workflow, 60 seconds**
-
-Next, I will create a task. A task includes a title, assignee, status, priority, due date, and description. The app only allows tasks to be assigned to people who belong to the project. After tasks are created, they appear in the task list with badges for status and key metadata. Users can filter tasks by status, assignee, priority, or overdue state. Admins can update and delete tasks, while members can update the status of tasks assigned to them.
-
-**Backend and Deployment, 35 seconds**
-
-On the backend, Express exposes REST API routes for authentication, projects, tasks, and dashboard summaries. MongoDB stores users, projects, members, and tasks through Mongoose models. For deployment, Railway builds the Vite client, starts the Express server, and the server serves the production frontend and API from the same live URL.
-
-**Closing, 20 seconds**
-
-That is Team Task Manager: a deployed full-stack project management app with authentication, role-based project access, team management, task assignment, filtering, and dashboard tracking.
+<p align="center">
+  Built with ❤️ using the MERN Stack
+</p>
